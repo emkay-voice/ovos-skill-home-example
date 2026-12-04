@@ -1,2 +1,39 @@
-# ovos-skill-home-example
-My home – an Emkay Blocks example: your own little home automations with the home blocks (IKEA, Hue, Shelly or Home Assistant) – welcome home, Good night on a remote, a humid bathroom, which lights are on.
+# <img src='icon.svg' card_color='#22a7f0' width='50' height='50' style='vertical-align:bottom'/> My home
+
+A little home of your own, with the home blocks (ovos-PHAL-plugin-home – IKEA, Hue, Shelly or Home Assistant). When the front door opens in the evening, the hallway light goes on and Emkay says welcome home. A double press on the remote starts the scene Good night. When the bathroom gets humid, Emkay says so. And “which lights are on” gets an answer. Change the names to what your house calls things.
+
+## Say
+
+- “which lights are on”
+
+## Made with Emkay Blocks
+
+This skill was made with [Emkay Blocks](https://blocks.emkay.ai): the blocks
+are in `blocks.json` – open that file in Emkay Blocks to change them. The
+skill itself is a normal OpenVoiceOS skill (`ovos_skill_home_example/`), so it runs on any
+OpenVoiceOS, not only on [Emkay](https://emkay.ai).
+
+Want to go further? Open it in [Emkay Code](https://dev.emkay.ai/code) and change
+the Python – then the blocks no longer match, and that's fine.
+
+## Make it yours
+
+- **The icon** – `icon.svg`, in a blue dashed "make it yours" frame, is a
+  stand-in – choose one under *About the skill* in Emkay Blocks, or put your own drawing there (512 × 512, SVG or PNG; a PNG is then
+  `icon.png`, so change the name here and in `skill.json`). The store shows it.
+- **This text** – change `README.md`, or write it in Emkay Blocks under
+  *About the skill*. Tell people what the skill does and what to say.
+- **Name, description and examples in the store** – `ovos_skill_home_example/locale/<language>/skill.json`,
+  or *About the skill* in Emkay Blocks, in every language the skill speaks.
+
+Want it to look like emkay-voice's own skills? [emkay-voice/design](https://github.com/emkay-voice/design) shows how.
+
+Install: `pip install git+https://github.com/emkay-voice/ovos-skill-home-example`
+
+One of Emkay Blocks' examples – [open it as blocks](https://blocks.emkay.ai/?example=home), or start your own from it in
+Emkay Code (*Emkay: New skill…*). This repository is made from the example by Emkay Blocks' CI
+([emkay-voice/blocks](https://github.com/emkay-voice/blocks/blob/main/examples/home.json)): change it there.
+
+## License
+
+Apache-2.0 (in `pyproject.toml`) – yours to change.

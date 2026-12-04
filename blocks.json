@@ -1,0 +1,261 @@
+{
+ "emkayBlocks": 1,
+ "title": "My home",
+ "author": "emkay-voice",
+ "description": "A little home of your own, with the home blocks (ovos-PHAL-plugin-home – IKEA, Hue, Shelly or Home Assistant). When the front door opens in the evening, the hallway light goes on and Emkay says welcome home. A double press on the remote starts the scene Good night. When the bathroom gets humid, Emkay says so. And “which lights are on” gets an answer. Change the names to what your house calls things.",
+ "langs": [
+  "en-US",
+  "da-DK",
+  "de-DE",
+  "nl-NL",
+  "fr-FR",
+  "es-ES",
+  "it-IT",
+  "pt-BR",
+  "pt-PT",
+  "ca-ES",
+  "gl-ES",
+  "eu-ES"
+ ],
+ "myBlocks": [],
+ "skillId": "ovos-skill-home-example.emkay-voice",
+ "workspace": {
+  "blocks": {
+   "languageVersion": 0,
+   "blocks": [
+    {
+     "type": "emkay_when_home",
+     "x": 30,
+     "y": 30,
+     "fields": {
+      "EVENT": "contact.opened",
+      "NAME": "front door"
+     },
+     "inputs": {
+      "DO": {
+       "block": {
+        "type": "controls_if",
+        "inputs": {
+         "IF0": {
+          "block": {
+           "type": "logic_operation",
+           "fields": {
+            "OP": "OR"
+           },
+           "inputs": {
+            "A": {
+             "block": {
+              "type": "logic_compare",
+              "fields": {
+               "OP": "GTE"
+              },
+              "inputs": {
+               "A": {
+                "block": {
+                 "type": "emkay_now",
+                 "fields": {
+                  "WHAT": "hour"
+                 }
+                }
+               },
+               "B": {
+                "block": {
+                 "type": "math_number",
+                 "fields": {
+                  "NUM": 17
+                 }
+                }
+               }
+              }
+             }
+            },
+            "B": {
+             "block": {
+              "type": "logic_compare",
+              "fields": {
+               "OP": "LT"
+              },
+              "inputs": {
+               "A": {
+                "block": {
+                 "type": "emkay_now",
+                 "fields": {
+                  "WHAT": "hour"
+                 }
+                }
+               },
+               "B": {
+                "block": {
+                 "type": "math_number",
+                 "fields": {
+                  "NUM": 7
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         "DO0": {
+          "block": {
+           "type": "emkay_home_turn",
+           "fields": {
+            "HOW": "on",
+            "NAME": "hallway"
+           }
+          }
+         }
+        },
+        "next": {
+         "block": {
+          "type": "emkay_say",
+          "data": "{\"da-DK\": \"Velkommen hjem!\", \"en-US\": \"Welcome home!\", \"de-DE\": \"Willkommen zu Hause!\", \"nl-NL\": \"Welkom thuis!\", \"fr-FR\": \"Bienvenue à la maison !\", \"es-ES\": \"¡Bienvenido a casa!\", \"it-IT\": \"Bentornato a casa!\", \"pt-BR\": \"Bem-vindo de volta!\", \"pt-PT\": \"Bem-vindo a casa!\", \"ca-ES\": \"Benvingut a casa!\", \"gl-ES\": \"Benvido á casa!\", \"eu-ES\": \"Ongi etorri etxera!\"}",
+          "fields": {
+           "TEXT": "Welcome home!"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "emkay_when_home",
+     "x": 30,
+     "y": 300,
+     "fields": {
+      "EVENT": "button.pressed:double",
+      "NAME": "remote"
+     },
+     "inputs": {
+      "DO": {
+       "block": {
+        "type": "emkay_home_scene",
+        "fields": {
+         "NAME": "good night"
+        },
+        "next": {
+         "block": {
+          "type": "emkay_say",
+          "data": "{\"da-DK\": \"Godnat – sov godt.\", \"en-US\": \"Good night – sleep well.\", \"de-DE\": \"Gute Nacht – schlaf gut.\", \"nl-NL\": \"Welterusten – slaap lekker.\", \"fr-FR\": \"Bonne nuit – dors bien.\", \"es-ES\": \"Buenas noches, que duermas bien.\", \"it-IT\": \"Buonanotte, dormi bene.\", \"pt-BR\": \"Boa noite, durma bem.\", \"pt-PT\": \"Boa noite, dorme bem.\", \"ca-ES\": \"Bona nit, que dormis bé.\", \"gl-ES\": \"Boas noites, que durmas ben.\", \"eu-ES\": \"Gabon, lo ondo.\"}",
+          "fields": {
+           "TEXT": "Good night – sleep well."
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "emkay_when_home_reading",
+     "x": 30,
+     "y": 480,
+     "fields": {
+      "WHAT": "humidity",
+      "NAME": "bathroom",
+      "HOW": "above",
+      "LIMIT": 70
+     },
+     "inputs": {
+      "DO": {
+       "block": {
+        "type": "emkay_say",
+        "data": "{\"da-DK\": \"Der er fugtigt på badeværelset – luk et vindue op.\", \"en-US\": \"The bathroom is getting humid – open a window.\", \"de-DE\": \"Im Bad wird es feucht – mach ein Fenster auf.\", \"nl-NL\": \"De badkamer wordt vochtig – zet een raam open.\", \"fr-FR\": \"La salle de bain devient humide – ouvre une fenêtre.\", \"es-ES\": \"El baño se está poniendo húmedo: abre una ventana.\", \"it-IT\": \"Il bagno sta diventando umido: apri una finestra.\", \"pt-BR\": \"O banheiro está ficando úmido – abra uma janela.\", \"pt-PT\": \"A casa de banho está a ficar húmida – abre uma janela.\", \"ca-ES\": \"El bany s'està tornant humit: obre una finestra.\", \"gl-ES\": \"O baño estase poñendo húmido: abre unha fiestra.\", \"eu-ES\": \"Komuna hezetzen ari da: ireki leiho bat.\"}",
+        "fields": {
+         "TEXT": "The bathroom is getting humid – open a window."
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "emkay_when_said",
+     "x": 30,
+     "y": 640,
+     "inputs": {
+      "SENTENCES": {
+       "block": {
+        "type": "emkay_sentence",
+        "data": "{\"da-DK\": \"hvilke lys er tændt\", \"en-US\": \"which lights are on\", \"de-DE\": \"welche lichter sind an\", \"nl-NL\": \"welke lampen zijn aan\", \"fr-FR\": \"quelles lampes sont allumées\", \"es-ES\": \"qué luces están encendidas\", \"it-IT\": \"quali luci sono accese\", \"pt-BR\": \"quais luzes estão acesas\", \"pt-PT\": \"que luzes estão acesas\", \"ca-ES\": \"quins llums estan encesos\", \"gl-ES\": \"que luces están acesas\", \"eu-ES\": \"zein argi daude piztuta\"}",
+        "fields": {
+         "TEXT": "hello"
+        }
+       }
+      },
+      "DO": {
+       "block": {
+        "type": "variables_set",
+        "fields": {
+         "VAR": {
+          "id": "v_lights"
+         }
+        },
+        "inputs": {
+         "VALUE": {
+          "block": {
+           "type": "emkay_home_lights_on"
+          }
+         }
+        },
+        "next": {
+         "block": {
+          "type": "controls_if",
+          "extraState": {
+           "hasElse": true
+          },
+          "inputs": {
+           "IF0": {
+            "block": {
+             "type": "text_isEmpty",
+             "inputs": {
+              "VALUE": {
+               "block": {
+                "type": "variables_get",
+                "fields": {
+                 "VAR": {
+                  "id": "v_lights"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           "DO0": {
+            "block": {
+             "type": "emkay_say",
+             "data": "{\"da-DK\": \"Alle lys er slukket.\", \"en-US\": \"All the lights are off.\", \"de-DE\": \"Alle Lichter sind aus.\", \"nl-NL\": \"Alle lampen zijn uit.\", \"fr-FR\": \"Toutes les lampes sont éteintes.\", \"es-ES\": \"Todas las luces están apagadas.\", \"it-IT\": \"Tutte le luci sono spente.\", \"pt-BR\": \"Todas as luzes estão apagadas.\", \"pt-PT\": \"As luzes estão todas apagadas.\", \"ca-ES\": \"Tots els llums estan apagats.\", \"gl-ES\": \"Todas as luces están apagadas.\", \"eu-ES\": \"Argi guztiak itzalita daude.\"}",
+             "fields": {
+              "TEXT": "All the lights are off."
+             }
+            }
+           },
+           "ELSE": {
+            "block": {
+             "type": "emkay_say",
+             "data": "{\"da-DK\": \"Tændt lige nu: {lights}.\", \"en-US\": \"On right now: {lights}.\", \"de-DE\": \"Gerade an: {lights}.\", \"nl-NL\": \"Nu aan: {lights}.\", \"fr-FR\": \"Allumées en ce moment : {lights}.\", \"es-ES\": \"Encendidas ahora: {lights}.\", \"it-IT\": \"Accese adesso: {lights}.\", \"pt-BR\": \"Acesas agora: {lights}.\", \"pt-PT\": \"Acesas agora: {lights}.\", \"ca-ES\": \"Encesos ara: {lights}.\", \"gl-ES\": \"Acesas agora: {lights}.\", \"eu-ES\": \"Orain piztuta: {lights}.\"}",
+             "fields": {
+              "TEXT": "On right now: {lights}."
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "variables": [
+   {
+    "name": "lights",
+    "id": "v_lights"
+   }
+  ]
+ }
+}

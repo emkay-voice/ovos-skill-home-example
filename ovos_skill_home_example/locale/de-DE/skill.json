@@ -1,0 +1,8 @@
+{
+  "name": "My home",
+  "description": "A little home of your own, with the home blocks (ovos-PHAL-plugin-home – IKEA, Hue, Shelly or Home Assistant). When the front door opens in the evening, the hallway light goes on and Emkay says welcome home. A double press on the remote starts the scene Good night. When the bathroom gets humid, Emkay says so. And “which lights are on” gets an answer. Change the names to what your house calls things.",
+  "examples": [
+    "welche lichter sind an"
+  ],
+  "icon": "icon.svg"
+}

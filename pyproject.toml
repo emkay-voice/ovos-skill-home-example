@@ -26,4 +26,4 @@ Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-skill-home-example/ma
 packages = ["ovos_skill_home_example"]
 
 [tool.setuptools.package-data]
-ovos_skill_home_example = ["locale/**/*"]
+ovos_skill_home_example = ["locale/**/*", "media/*", "faces/*", "*.json"]

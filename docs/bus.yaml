@@ -1,0 +1,21 @@
+# The bus messages this skill sends and hears – made by Emkay Blocks from the skill's blocks,
+# read by the Emkay technical manual (emkay.ai/technical-manual).
+# Format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  "ovos.home.get":
+    when: "the names of the lights that are on, with commas (\"\" for none)"
+    reply: "ovos.home.get.response"
+  "ovos.home.{what}":
+    when: "ask the home (ovos-PHAL-plugin-home, here or lent by another device): its answer, or {} when nobody answers"
+    reply: "ovos.home.{what}.response"
+
+listens:
+  "ovos.home.changed":
+    does: "the skill's \"when …\" blocks run – the home's readings (ovos-PHAL-plugin-home)"
+  "ovos.home.event":
+    does: "the skill's \"when …\" blocks run – the home (ovos-PHAL-plugin-home)"
+  "ovos.home.get.response":
+    does: "the answer to ovos.home.get"
+  "ovos.home.{what}.response":
+    does: "the answer to ovos.home.{what}"
